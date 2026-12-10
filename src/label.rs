@@ -393,6 +393,15 @@ pub fn run(args: &LabelArgs) -> Result<(), String> {
     }
 
     let total = writer.finalize().map_err(|e| e.to_string())?;
+    crate::manifest::write_manifest(
+        std::path::Path::new(&args.output),
+        "label",
+        &[
+            ("stockfish", args.sf.clone()),
+            ("depth", args.depth.to_string()),
+            ("multipv", args.multipv.to_string()),
+        ],
+    )?;
     eprintln!("label: {} records -> {}", total, args.output);
     Ok(())
 }

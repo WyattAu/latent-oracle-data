@@ -118,6 +118,7 @@ pub fn run(args: &ShardArgs) -> Result<(), String> {
     }
 
     let _ = writer.finalize().map_err(|e| e.to_string())?;
+    crate::manifest::write_manifest(&out_path, "shard", &[])?;
     eprintln!(
         "shard: done — {written} positions from {kept_games}/{games} games; out: {}",
         out_path.display()
