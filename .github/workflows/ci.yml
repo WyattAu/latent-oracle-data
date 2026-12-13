@@ -1,3 +1,5 @@
+# CI-CORE C1 exception (declared 2026-12-13, ADR-0030): Python-primary
+# pipeline CI; the Cargo.toml is incidental (lo-data). rust-kit gates Rust.
 name: ci
 
 on:
